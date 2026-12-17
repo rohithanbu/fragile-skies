@@ -1,0 +1,24 @@
+{
+ "nodes": 3214,
+ "edges": 36906,
+ "baseline_ms": 202,
+ "scenarios": [
+  {
+   "scenario": "FRA",
+   "median_ms": 207
+  },
+  {
+   "scenario": "ANC",
+   "median_ms": 211
+  },
+  {
+   "scenario": "DXB+DOH+AUH",
+   "median_ms": 201
+  },
+  {
+   "scenario": "ATL+ORD+LHR+CDG+FRA",
+   "median_ms": 208
+  }
+ ],
+ "node": "v22.23.5"
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fragile Skies: air-network resilience explorer</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><strong>Fragile Skies</strong><span>What happens to the world's flights if an airport closes?</span></div>
+  <div class="toolbar" role="toolbar" aria-label="What-if tools">
+    <div class="group">
+      <span class="glabel">Tool</span>
+      <div class="seg" role="radiogroup" aria-label="What a click on the map does">
+        <button data-mode="inspect" class="on" aria-pressed="true" title="Hover or click airports to see details. Shift-click a second airport to trace a trip. (I)">Explore</button>
+        <button data-mode="remove" aria-pressed="false" title="Click any airport on the map to close it: all its routes stop. (R)">Close airport</button>
+        <button data-mode="region" aria-pressed="false" title="Drag a box on the map to close every airport inside it. (C)">Close region</button>
+      </div>
+      <button class="help" data-help="tool" aria-label="Help: tools and scenarios" title="Help: what the tools do">?</button>
+    </div>
+    <div class="group">
+      <span class="glabel">Scenario</span>
+      <select id="preset" aria-label="Ready-made closure scenarios" title="Ready-made closures, e.g. the 2010 volcanic ash cloud">
+        <option value="">Choose a scenario…</option>
+      </select>
+    </div>
+    <div class="group">
+      <span class="glabel">Map</span>
+      <div class="seg" role="radiogroup" aria-label="Map type">
+        <button data-view="2d" class="on" aria-pressed="true" title="Flat world map">2D map</button>
+        <button data-view="3d" aria-pressed="false" title="Globe: drag to spin, scroll to zoom where the cursor is">3D globe</button>
+      </div>
+      <label class="chk" title="Pull similar routes together into corridors so the map is readable"><input type="checkbox" id="bundled" checked> Bundle routes</label>
+      <button class="help" data-help="view" aria-label="Help: map types and navigation" title="Help: 2D map, 3D globe, zooming">?</button>
+    </div>
+    <div class="group">
+      <span class="glabel">Show change</span>
+      <div class="seg" role="radiogroup" aria-label="How change is shown">
+        <button data-change="animated" class="on" aria-pressed="true" title="Animate from before to after">Animated</button>
+        <button data-change="static" aria-pressed="false" title="Jump straight to the after colours">Static</button>
+      </div>
+      <button class="help" data-help="change" aria-label="Help: showing change" title="Help: animated, static, compare slider">?</button>
+    </div>
+    <div class="group">
+      <button id="undo" title="Re-open the last closed airport(s) (Z)">Undo</button>
+      <button id="reset" title="Re-open every airport, clear all selections and zoom back out (Esc)">Reset</button>
+    </div>
+    <div class="group right">
+      <input id="search" list="search-list" placeholder="Search airport or country" aria-label="Search airport code, city or country" autocomplete="off">
+      <datalist id="search-list"></datalist>
+      <button class="help-btn" data-help="start" aria-label="Help: how to use this dashboard">? Help</button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <div class="main-col">
+    <section class="panel map-panel" aria-label="Route map">
+      <div class="panel-head">
+        <h2><span class="num">1</span> <span id="map-title">World route map</span>
+          <button class="help" data-help="map" aria-label="Help: reading the map" title="Help: how to read the map">?</button></h2>
+        <span class="hint" id="mode-hint"></span>
+      </div>
+      <div id="impact" role="status" hidden></div>
+      <div id="map-wrap">
+        <canvas id="map" aria-label="Map of air routes; use the search box and the side panels for a text alternative"></canvas>
+        <svg id="overlay"></svg>
+        <div id="tooltip" role="status" hidden></div>
+        <div id="loading">Loading the network and computing every shortest trip…</div>
+      </div>
+      <div class="map-foot">
+        <div id="legend" aria-label="Legend"></div>
+        <div class="scrub" title="Drag to compare the network before and after the closure">
+          <span>Compare: before</span>
+          <input type="range" id="transition" min="0" max="1000" value="1000" aria-label="Slide between the network before and after the closure">
+          <span>after</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="bottom-row">
+      <section class="kpis" aria-label="Impact summary">
+        <button class="help kpi-help" data-help="kpis" aria-label="Help: the four summary numbers" title="Help: what these numbers mean">?</button>
+        <div class="kpi" title="Trips (from one airport to another) that are possible in the network; A to B and B to A count separately"><div class="k-label" id="k-pairs-label">Trips possible</div><div class="k-val" id="k-pairs">…</div><div class="k-sub" id="k-pairs-sub"></div></div>
+        <div class="kpi" title="Average number of flights on the shortest way between two airports"><div class="k-label">Flights per trip</div><div class="k-val" id="k-hops">…</div><div class="k-sub" id="k-hops-sub"></div></div>
+        <div class="kpi" title="Airports whose trips now need extra flights (shown in orange)"><div class="k-label">Need extra flights</div><div class="k-val" id="k-aff">…</div><div class="k-sub" id="k-aff-sub"></div></div>
+        <div class="kpi" title="Airports that lost more than half of the places they could reach (shown with a ring)"><div class="k-label">Stranded airports</div><div class="k-val" id="k-str">…</div><div class="k-sub" id="k-str-sub"></div></div>
+      </section>
+      <section class="panel hops-panel" aria-labelledby="hop-h">
+        <div class="panel-head"><h2 id="hop-h"><span class="num">3</span> Flights needed per trip: before vs after
+          <button class="help" data-help="hops" aria-label="Help: reading this chart" title="Help: how to read this chart">?</button></h2></div>
+        <svg id="hops" role="img" aria-label="Bar chart: number of trips needing 1, 2, 3, 4 or 5+ flights, before and after the closure"></svg>
+      </section>
+    </div>
+  </div>
+
+  <aside class="side">
+    <section class="panel crit-panel" aria-labelledby="crit-h">
+      <div class="panel-head">
+        <h2 id="crit-h"><span class="num">2</span> Most critical airports
+          <button class="help" data-help="ranking" aria-label="Help: the ranking" title="Help: what the ranking means">?</button></h2>
+        <label class="rank-by">Rank by
+          <select id="rank-by" aria-label="Rank airports by">
+            <option value="collateral_loss">Trips lost if closed</option>
+            <option value="avg_hops_increase">Extra flights if closed</option>
+            <option value="neighbours">Number of routes (size)</option>
+            <option value="betweenness">Through-traffic (betweenness)</option>
+          </select>
+        </label>
+      </div>
+      <p class="caption" id="crit-caption"></p>
+      <svg id="crit" role="img" aria-label="Bar chart of the most critical airports"></svg>
+    </section>
+
+    <section class="panel details" id="details-panel" aria-labelledby="det-h">
+      <div class="panel-head"><h2 id="det-h"><span class="num">4</span> Details &amp; lifelines
+        <button class="help" data-help="details" aria-label="Help: details and lifelines" title="Help: what lifelines are">?</button></h2></div>
+      <div id="details"></div>
+    </section>
+  </aside>
+</main>
+
+<div id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-title" hidden>
+  <button class="pop-x" aria-label="Close help">×</button>
+  <div id="pop-body"></div>
+</div>
+
+<div id="study" hidden></div>
+<footer class="foot">Data: OpenFlights routes (2014 snapshot), 3,214 airports. Counts routes, not passengers: closing an airport removes all its routes. <a href="guide.html" target="_blank" rel="noopener">Full guide &amp; glossary</a><span id="perf"></span></footer>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/help.js"></script>
+<script src="js/study.js"></script>
+</body>
+</html>

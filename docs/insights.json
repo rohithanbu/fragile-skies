@@ -1,0 +1,290 @@
+{
+  "stats": {
+    "raw_routes": 67663,
+    "raw_airports": 7698,
+    "raw_airlines": 568,
+    "dropped_missing_id": 423,
+    "dropped_unknown_airport": 469,
+    "dropped_self_loops": 1,
+    "multi_stop_routes": 11,
+    "codeshare_routes": 14474,
+    "valid_routes": 66770,
+    "unique_directed_pairs": 36906,
+    "airports_in_network": 3214,
+    "airlines_in_network": 566,
+    "countries": 225,
+    "reachable_pairs": 10030049,
+    "reachable_share": 0.97128,
+    "avg_hops": 3.986,
+    "diameter": 13,
+    "giant_scc": 3147,
+    "undirected_edges": 18858
+  },
+  "timings": {
+    "load_clean_s": 0.05682778358459473,
+    "metrics_s": 12.252633094787598,
+    "apsp_s": 0.6957740783691406,
+    "criticality_s": 169.7077751159668,
+    "criticality_candidates": 224,
+    "attack_curves_s": 83.20579981803894,
+    "bundling_s": 13.545613050460815
+  },
+  "spearman_degree_vs_loss": -0.312,
+  "spearman_p": 1.9346750803561084e-06,
+  "spearman_betweenness_vs_loss": 0.403,
+  "attack30_criticality": 72.26,
+  "attack10_criticality": 84.94,
+  "attack30_betweenness": 81.72,
+  "attack10_betweenness": 92.89,
+  "attack30_degree": 91.51,
+  "attack10_degree": 96.31,
+  "attack30_random": 97.61,
+  "attack10_random": 99.12,
+  "scenarios": {
+    "ash2010": {
+      "label": "2010 ash cloud: N. & central Europe closed",
+      "n_removed": 295,
+      "collateral_loss": 0.02349,
+      "stranded": 34,
+      "affected": 1113,
+      "avg_hops_before": 4.0249,
+      "avg_hops_after": 4.0771
+    },
+    "gulf": {
+      "label": "Gulf super-connectors: DXB + DOH + AUH",
+      "n_removed": 3,
+      "collateral_loss": 0.00189,
+      "stranded": 3,
+      "affected": 428,
+      "avg_hops_before": 3.9886,
+      "avg_hops_after": 4.0122
+    },
+    "top5deg": {
+      "label": "Five most-connected hubs",
+      "n_removed": 5,
+      "collateral_loss": 0.01009,
+      "stranded": 16,
+      "affected": 1051,
+      "avg_hops_before": 3.9906,
+      "avg_hops_after": 4.0518
+    },
+    "mideast": {
+      "label": "Middle East region closed",
+      "n_removed": 99,
+      "collateral_loss": 0.00065,
+      "stranded": 1,
+      "affected": 292,
+      "avg_hops_before": 3.9988,
+      "avg_hops_after": 4.0175
+    }
+  },
+  "median_degree": 3.0,
+  "max_degree": 248,
+  "max_degree_code": "AMS",
+  "share_deg_le_2": 0.424,
+  "lifeline_share_by_region": {
+    "Europe": 0.186,
+    "Russia & Central Asia": 0.218,
+    "East & Southeast Asia": 0.237,
+    "Middle East": 0.242,
+    "Africa": 0.347,
+    "South Asia": 0.349,
+    "North & Central America": 0.409,
+    "South America": 0.412,
+    "Oceania": 0.467
+  },
+  "lifeline_share_global": 0.329,
+  "top_critical": [
+    {
+      "code": "ANC",
+      "name": "Ted Stevens Anchorage International Airport",
+      "country": "United States",
+      "loss": 0.050332,
+      "stranded": 82,
+      "degree": 34,
+      "degree_rank": 284,
+      "lifeline_out": 82
+    },
+    {
+      "code": "PPT",
+      "name": "Faa'a International Airport",
+      "country": "French Polynesia",
+      "loss": 0.016345,
+      "stranded": 26,
+      "degree": 30,
+      "degree_rank": 321,
+      "lifeline_out": 26
+    },
+    {
+      "code": "BOG",
+      "name": "El Dorado International Airport",
+      "country": "Colombia",
+      "loss": 0.015102,
+      "stranded": 24,
+      "degree": 74,
+      "degree_rank": 111,
+      "lifeline_out": 24
+    },
+    {
+      "code": "YZF",
+      "name": "Yellowknife Airport",
+      "country": "Canada",
+      "loss": 0.011948,
+      "stranded": 19,
+      "degree": 18,
+      "degree_rank": 482,
+      "lifeline_out": 19
+    },
+    {
+      "code": "DEN",
+      "name": "Denver International Airport",
+      "country": "United States",
+      "loss": 0.011338,
+      "stranded": 18,
+      "degree": 169,
+      "degree_rank": 13,
+      "lifeline_out": 18
+    },
+    {
+      "code": "BET",
+      "name": "Bethel Airport",
+      "country": "United States",
+      "loss": 0.011022,
+      "stranded": 17,
+      "degree": 22,
+      "degree_rank": 402,
+      "lifeline_out": 17
+    },
+    {
+      "code": "AEP",
+      "name": "Jorge Newbery Airpark",
+      "country": "Argentina",
+      "loss": 0.010082,
+      "stranded": 15,
+      "degree": 44,
+      "degree_rank": 216,
+      "lifeline_out": 15
+    },
+    {
+      "code": "SJO",
+      "name": "Juan Santamaria International Airport",
+      "country": "Costa Rica",
+      "loss": 0.009449,
+      "stranded": 16,
+      "degree": 38,
+      "degree_rank": 250,
+      "lifeline_out": 16
+    },
+    {
+      "code": "HIR",
+      "name": "Honiara International Airport",
+      "country": "Solomon Islands",
+      "loss": 0.009449,
+      "stranded": 15,
+      "degree": 19,
+      "degree_rank": 456,
+      "lifeline_out": 15
+    },
+    {
+      "code": "FAI",
+      "name": "Fairbanks International Airport",
+      "country": "United States",
+      "loss": 0.009134,
+      "stranded": 14,
+      "degree": 18,
+      "degree_rank": 482,
+      "lifeline_out": 14
+    }
+  ],
+  "top_degree": [
+    {
+      "code": "AMS",
+      "degree": 248,
+      "loss": 0.0,
+      "stranded": 0,
+      "hops": 0.00871
+    },
+    {
+      "code": "FRA",
+      "degree": 244,
+      "loss": 0.0,
+      "stranded": 0,
+      "hops": 0.00736
+    },
+    {
+      "code": "CDG",
+      "degree": 240,
+      "loss": 0.000316,
+      "stranded": 1,
+      "hops": 0.01478
+    },
+    {
+      "code": "ISL",
+      "degree": 233,
+      "loss": 0.002841,
+      "stranded": 4,
+      "hops": 0.01318
+    },
+    {
+      "code": "ATL",
+      "degree": 217,
+      "loss": 0.006936,
+      "stranded": 11,
+      "hops": 0.00523
+    },
+    {
+      "code": "ORD",
+      "degree": 206,
+      "loss": 0.005047,
+      "stranded": 8,
+      "hops": 0.01107
+    },
+    {
+      "code": "PEK",
+      "degree": 205,
+      "loss": 0.0,
+      "stranded": 0,
+      "hops": 0.01516
+    },
+    {
+      "code": "MUC",
+      "degree": 192,
+      "loss": 0.0,
+      "stranded": 0,
+      "hops": 0.00189
+    }
+  ],
+  "top_hops": [
+    {
+      "code": "YUL",
+      "hops": 0.02496,
+      "loss": 0.000316
+    },
+    {
+      "code": "SCL",
+      "hops": 0.02418,
+      "loss": 0.000316
+    },
+    {
+      "code": "POM",
+      "hops": 0.02357,
+      "loss": 0.001894
+    },
+    {
+      "code": "YYZ",
+      "hops": 0.0207,
+      "loss": 0.001263
+    },
+    {
+      "code": "SEA",
+      "hops": 0.01764,
+      "loss": 0.001894
+    },
+    {
+      "code": "YVP",
+      "hops": 0.01688,
+      "loss": 0.000632
+    }
+  ],
+  "zero_loss_share_top20deg": 0.45
+}

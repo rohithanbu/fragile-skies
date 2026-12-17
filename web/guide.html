@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fragile Skies: how to use the dashboard</title>
+<style>
+  :root { --navy: #0f4a96; --accent: #1b64be; --ink: #191919; --muted: #5c6370; --border: #dde1e6; --bg: #f4f5f7;
+    --orange1: #f09a55; --orange2: #e76624; --orange3: #a8380c; --red: #c0262d; --violet: #6a4ce2; --stranded: #7a2a0a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  header { background: #fff; border-bottom: 1px solid var(--border); padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  header h1 { margin: 0; font: 700 22px Georgia, serif; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .back { background: var(--navy); color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 18px; font-weight: 600; white-space: nowrap; }
+  .wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; max-width: 1180px; margin: 0 auto; padding: 24px 28px 60px; }
+  nav { position: sticky; top: 16px; align-self: start; font-size: 14px; }
+  nav b { display: block; color: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+  nav a { display: block; color: var(--ink); text-decoration: none; padding: 4px 10px; border-left: 2px solid var(--border); }
+  nav a:hover { border-left-color: var(--accent); color: var(--accent); }
+  main section { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px 26px; margin-bottom: 18px; scroll-margin-top: 14px; }
+  h2 { font: 700 21px Georgia, serif; margin: 0 0 8px; }
+  h3 { font-size: 16px; margin: 18px 0 6px; }
+  p { margin: 6px 0 10px; }
+  .lead { font-size: 16.5px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid #eceef1; }
+  th { background: #f4f7fb; font-weight: 650; color: var(--navy); }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  .sym { white-space: nowrap; }
+  .sym svg { vertical-align: middle; margin-right: 6px; }
+  kbd { border: 1px solid #c9d0d8; border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; font: 600 12px ui-monospace, Menlo, monospace; background: #fafbfc; }
+  .btn { display: inline-block; border: 1px solid #b9c3cf; border-radius: 6px; padding: 0 7px; font-size: 13px; background: #fff; white-space: nowrap; }
+  .btn.on { background: #e8f1fc; border-color: var(--accent); color: var(--navy); font-weight: 600; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 8px 0; }
+  .steps li { counter-increment: s; position: relative; padding: 8px 0 8px 44px; border-bottom: 1px solid #f0f1f3; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 7px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .note { background: #eef3fa; border-left: 3px solid var(--navy); padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
+  .warn { background: #fdf3ec; border-left: 3px solid var(--orange3); padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
+  figure { margin: 10px 0 4px; }
+  figure img { width: 100%; border: 1px solid var(--border); border-radius: 8px; display: block; }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .callouts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; margin-top: 10px; }
+  .callouts div { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+  .tag { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; margin-top: 1px; }
+  dl { margin: 6px 0; }
+  dt { font-weight: 700; margin-top: 12px; }
+  dd { margin: 2px 0 0 0; }
+  dd .eg { color: var(--muted); }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } nav { position: static; } .callouts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>How to use Fragile Skies</h1><p>A guide to every button, chart and word on the dashboard</p></div>
+  <a class="back" href="index.html">← Back to the dashboard</a>
+</header>
+
+<div class="wrap">
+<nav aria-label="Contents">
+  <b>Contents</b>
+  <a href="#what">What is this?</a>
+  <a href="#start">Try it in 2 minutes</a>
+  <a href="#screen">The screen at a glance</a>
+  <a href="#toolbar">The toolbar</a>
+  <a href="#map">1 · Reading the map</a>
+  <a href="#ranking">2 · Most critical airports</a>
+  <a href="#hops">3 · Flights per trip chart</a>
+  <a href="#summary">The four summary numbers</a>
+  <a href="#details">4 · Details &amp; lifelines</a>
+  <a href="#glossary">Glossary: what the words mean</a>
+  <a href="#limits">What it can't tell you</a>
+  <a href="#keys">Keyboard shortcuts</a>
+  <a href="#faq">Common questions</a>
+</nav>
+
+<main>
+<section id="what">
+  <h2>What is this?</h2>
+  <p class="lead">Fragile Skies is a map of <b>every airline route in the world</b> (3,214 airports, about 37,000 routes, from 2014).
+  You can <b>close any airport</b>, or a whole region, and the dashboard instantly shows the damage:</p>
+  <ul>
+    <li><b>which routes stop flying,</b></li>
+    <li><b>which airports now need extra flights</b> to reach the rest of the world,</li>
+    <li><b>which airports are cut off</b> (stranded), and</li>
+    <li><b>how trips are rerouted</b> around the closure.</li>
+  </ul>
+  <p>The question it answers: <i>if one airport closes (a storm, a volcano, a strike, a war), who actually gets hurt, and where?</i></p>
+  <div class="note"><b>Quick help on the dashboard itself:</b> every panel and toolbar group has a small round <b>?</b> button. Click it for a short pop-up explaining that part, right where you are. <b>? Help</b> (top right) opens “Getting started”, and <b>What do the colours mean?</b> under the map explains every symbol. This page has the full detail.</div>
+</section>
+
+<section id="start">
+  <h2>Try it in 2 minutes</h2>
+  <ol class="steps">
+    <li>Click <span class="btn">Close airport</span> in the toolbar, then click <b>DXB</b> (Dubai) on the map.
+      Routes to Dubai turn <b style="color:var(--red)">dashed red</b>, airports that now need extra flights turn <b style="color:var(--orange2)">orange</b>.</li>
+    <li>Look at the <b>four numbers under the map</b>: Dubai is huge, yet only about 0.2% of trips become impossible. The network has backups.</li>
+    <li>Drag the <b>Compare: before ↔ after</b> slider under the map to fade between the network before and after the closure.</li>
+    <li>Click <span class="btn">Reset</span>. In <b>Most critical airports</b> (top right), click the <b>ANC</b> bar. Anchorage, a small airport, cuts off 82 Alaskan airports.</li>
+    <li>Pick <b>2010 volcanic ash cloud</b> from the <b>Scenario</b> menu: the airports of northern Europe close at once.</li>
+    <li>Type <b>Colombia</b> in the search box (top right) and choose “Country: Colombia”. Panel 4 lists the airports Colombia depends on.</li>
+    <li>Click <span class="btn">3D globe</span>. Drag to spin it; scroll to zoom in where your cursor is.</li>
+  </ol>
+</section>
+
+<section id="screen">
+  <h2>The screen at a glance</h2>
+  <figure>
+    <img src="img/guide_screen.png" alt="The dashboard with numbered labels on each part">
+    <figcaption>The dashboard after closing Dubai (DXB) and selecting New York JFK. The red numbers match the list below.</figcaption>
+  </figure>
+  <div class="callouts">
+    <div><span class="tag">A</span><span><b>Toolbar</b>: choose what a click does, pick a scenario, switch 2D/3D, undo or reset. <a href="#toolbar">More</a></span></div>
+    <div><span class="tag">B</span><span><b>Search + Help</b>: find any airport or country; <b>? Help</b> opens a quick “Getting started” pop-up.</span></div>
+    <div><span class="tag">1</span><span><b>Map</b>: every airport and route; closures are drawn here. <a href="#map">More</a></span></div>
+    <div><span class="tag">C</span><span><b>Impact line</b>: what is closed, how many routes were cut, and an example detour.</span></div>
+    <div><span class="tag">D</span><span><b>Legend + before/after slider</b>: what the colours and shapes mean; drag to compare.</span></div>
+    <div><span class="tag">E</span><span><b>Summary numbers</b>: trips lost, flights per trip, airports needing extra flights, stranded airports. <a href="#summary">More</a></span></div>
+    <div><span class="tag">3</span><span><b>Flights per trip chart</b>: how many trips need 1, 2, 3, 4, 5+ flights, before vs after. <a href="#hops">More</a></span></div>
+    <div><span class="tag">2</span><span><b>Most critical airports</b>: the ranking; click a bar to close that airport. <a href="#ranking">More</a></span></div>
+    <div><span class="tag">4</span><span><b>Details &amp; lifelines</b>: everything about the selected airport or country. <a href="#details">More</a></span></div>
+  </div>
+</section>
+
+<section id="toolbar">
+  <h2>The toolbar</h2>
+  <table>
+    <tr><th>Control</th><th>What it does</th></tr>
+    <tr><td>Tool: <span class="btn on">Explore</span></td><td>The default. <b>Hover</b> an airport to see its numbers, <b>click</b> it to show its details in panel 4, and <b>shift-click</b> a second airport to trace the trip between them. Scroll to zoom, drag to move the map. Where airports sit close together, zoom in first; the tooltip always names the airport under the cursor.</td></tr>
+    <tr><td>Tool: <span class="btn">Close airport</span></td><td>Every airport you click is <b>closed</b>: all its routes stop. You can close several, one after another; the damage adds up.</td></tr>
+    <tr><td>Tool: <span class="btn">Close region</span></td><td><b>Drag a box</b> over the map: every airport inside it closes. Use it to simulate airspace closures (a volcano, a war zone).</td></tr>
+    <tr><td>Scenario</td><td>Ready-made closures: the <b>2010 volcanic ash cloud</b> (northern Europe), the <b>Gulf hubs</b> (Dubai, Doha, Abu Dhabi), the <b>5 biggest airports</b>, and the <b>whole Middle East</b>.</td></tr>
+    <tr><td>Map: <span class="btn on">2D map</span> <span class="btn">3D globe</span></td><td><b>2D map</b> is a flat world map. <b>3D globe</b> shows the Earth as a ball, which is better for routes over the poles and the Pacific. On the globe: <b>drag to spin</b>, <b>scroll to zoom in where your cursor is</b>.</td></tr>
+    <tr><td>☑ Bundle routes</td><td>On: similar routes are pulled together into “corridors” so the map is readable. Off: every route is drawn separately (a tangle, but exact).</td></tr>
+    <tr><td>Show change: <span class="btn on">Animated</span> <span class="btn">Static</span></td><td>How the change appears after a closure. <b>Animated</b> fades from before to after over 1.6 seconds, so your eye catches what changed. <b>Static</b> jumps straight to the result.</td></tr>
+    <tr><td><span class="btn">Undo</span></td><td>Re-opens the last airport (or group) you closed.</td></tr>
+    <tr><td><span class="btn">Reset</span></td><td>Re-opens every airport, clears all selections and zooms back out to the whole world.</td></tr>
+    <tr><td>Search box</td><td>Type an airport code (JFK), a city (Sydney) or a country (Colombia) and pick from the list. Airports are selected and centred; countries show their lifelines in panel 4.</td></tr>
+  </table>
+</section>
+
+<section id="map">
+  <h2>1 · Reading the map</h2>
+  <p>Each circle is an airport and each line is a route. <b>Before</b> anything is closed:</p>
+  <table>
+    <tr><th>You see</th><th>It means</th></tr>
+    <tr><td class="sym"><svg width="30" height="22"><circle cx="5" cy="11" r="2.5" fill="#9aa3ae"/><circle cx="20" cy="11" r="8" fill="#9aa3ae"/></svg>Circle size</td><td>How many airports it flies to directly (its <b>number of routes</b>). Bigger = more routes.</td></tr>
+    <tr><td class="sym"><svg width="60" height="12"><defs><linearGradient id="g"><stop offset="0" stop-color="#9dc8f7"/><stop offset="1" stop-color="#0e3d7e"/></linearGradient></defs><rect width="60" height="12" rx="2" fill="url(#g)"/></svg>Blue shade</td><td>How much <b>through-traffic</b> it carries: how many of the world's shortest trips pass through it. Dark blue = a major connecting hub.</td></tr>
+    <tr><td class="sym"><svg width="40" height="12"><path d="M0 9 Q20 -3 40 9" fill="none" stroke="#2370cd" stroke-width="2" opacity=".5"/></svg>Thin blue lines</td><td>Routes. Where many routes run side by side they form a darker <b>corridor</b> (for example across the North Atlantic).</td></tr>
+  </table>
+  <p><b>After</b> you close airports, the colours switch to show the damage:</p>
+  <table>
+    <tr><th>You see</th><th>It means</th></tr>
+    <tr><td class="sym"><svg width="14" height="14"><path d="M2 2L12 12M2 12L12 2" stroke="#c0262d" stroke-width="2.4"/></svg>Red ✕</td><td>An airport you <b>closed</b>.</td></tr>
+    <tr><td class="sym"><svg width="40" height="8"><line x1="0" y1="4" x2="40" y2="4" stroke="#c0262d" stroke-width="2" stroke-dasharray="5 4"/></svg>Dashed red line</td><td>A <b>route that was cut</b> because one of its ends is closed.</td></tr>
+    <tr><td class="sym"><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#c4cad2"/></svg>Gray airport</td><td>Not affected: its trips need no extra flights.</td></tr>
+    <tr><td class="sym"><svg width="50" height="14"><circle cx="7" cy="7" r="6" fill="#f09a55"/><circle cx="24" cy="7" r="6" fill="#e76624"/><circle cx="41" cy="7" r="6" fill="#a8380c"/></svg>Orange, 3 shades</td><td>Its trips now need <b>extra flights</b>. Light orange = a few (on average +0.05 to +0.5 flights per trip), middle = +0.5 to +1.5, dark = +1.5 or more.</td></tr>
+    <tr><td class="sym"><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#fff" stroke="#7a2a0a" stroke-width="2"/></svg>Hollow ring</td><td><b>Stranded</b>: the airport lost more than half of the places it could reach.</td></tr>
+    <tr><td class="sym"><svg width="40" height="8"><line x1="0" y1="4" x2="40" y2="4" stroke="#5c6370" stroke-width="1.6" stroke-dasharray="5 4"/></svg>Gray dashed line</td><td>A <b>trip before</b> the closure (the shortest way, flight by flight).</td></tr>
+    <tr><td class="sym"><svg width="40" height="8"><line x1="0" y1="4" x2="40" y2="4" stroke="#6a4ce2" stroke-width="3"/></svg>Violet line</td><td>The same trip's <b>detour after</b> the closure.</td></tr>
+    <tr><td class="sym"><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="#0f4a96" stroke-width="2"/></svg>Blue ring</td><td>An airport of the country you searched for.</td></tr>
+    <tr><td class="sym"><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="#191919" stroke-width="2"/></svg>Black ring</td><td>The <b>selected airport</b>, or one of the country's <b>lifeline</b> airports.</td></tr>
+  </table>
+  <div class="note">Every colour also comes with a <b>shape</b> (✕, dashes, rings), so the map can be read by people who are colour-blind or when printed in black and white.</div>
+  <h3>The impact line and the slider</h3>
+  <p>After a closure, a red line appears just above the map saying what is closed and how many routes were cut, for example <i>“DXB closed: 185 routes cut”</i>, with an <b>example detour</b> that is also drawn in violet on the map. If you traced a trip yourself, the line describes that trip instead, e.g. <i>“Your trip: JFK→ACC→OUA becomes JFK→BRU→OUA”</i>.</p>
+  <p>The <b>Compare: before ↔ after</b> slider under the map fades between the two states. Drag it left to see the network before the closure, right to see it after.</p>
+</section>
+
+<section id="ranking">
+  <h2>2 · Most critical airports</h2>
+  <p>A ranking of the 12 airports that do the most damage when they close. <b>Click any bar to close that airport.</b> The <b>Rank by</b> menu changes what is measured:</p>
+  <table>
+    <tr><th>Rank by</th><th>Meaning</th></tr>
+    <tr><td>Trips lost if closed</td><td>The share of all trips that become impossible if only this airport closes. The main measure of this project. <span class="muted">Example: Anchorage, 5.03%.</span></td></tr>
+    <tr><td>Extra flights if closed</td><td>How much longer the average trip becomes (in flights) if only this airport closes.</td></tr>
+    <tr><td>Number of routes (size)</td><td>How many airports it flies to directly. This is how airports are usually ranked. Compare it with “Trips lost”: the biggest airports (Amsterdam, Frankfurt) lose 0% when closed.</td></tr>
+    <tr><td>Through-traffic (betweenness)</td><td>The share of the world's shortest trips that pass through this airport. A standard network-science score.</td></tr>
+  </table>
+  <div class="note">The impact ranking was computed exactly (by really closing each one) for 224 airports: the 150 biggest, the 150 with the most through-traffic, and the 75 that are lifelines for the most other airports. Many appear in more than one list.</div>
+</section>
+
+<section id="hops">
+  <h2>3 · How many flights a trip needs: before vs after</h2>
+  <p>Every possible trip between two airports needs some number of flights (1 if there is a direct route, 2 with one connection, and so on). This chart counts the trips in each group, in millions.</p>
+  <ul>
+    <li><b style="color:#7d8590">Gray bars</b>: before the closure.</li>
+    <li><b style="color:var(--orange2)">Orange bars</b>: after the closure (appear once something is closed).</li>
+  </ul>
+  <p>If the orange bars shift to the right compared with the gray ones, trips have become longer. If they are lower overall, some trips have become impossible.</p>
+</section>
+
+<section id="summary">
+  <h2>The four summary numbers</h2>
+  <table>
+    <tr><th>Number</th><th>Before any closure</th><th>After a closure</th></tr>
+    <tr><td>Trips possible / Trips lost</td><td>How many trips are possible between any two airports (10,030,049). A to B and B to A count as two trips.</td><td><b>Trips lost</b>: the % of trips between the remaining open airports that have become impossible.</td></tr>
+    <tr><td>Flights per trip (average)</td><td>The average number of flights on the shortest way between two airports (3.99).</td><td>Before → after, e.g. 3.99 → 4.00.</td></tr>
+    <tr><td>Airports needing extra flights</td><td>0</td><td>How many airports' trips now need extra flights (the orange ones).</td></tr>
+    <tr><td>Stranded airports</td><td>0</td><td>How many airports lost more than half of the places they could reach (the ringed ones).</td></tr>
+  </table>
+</section>
+
+<section id="details">
+  <h2>4 · Details &amp; lifelines</h2>
+  <p>This panel fills in when you <b>click an airport</b> or <b>search for a country</b>.</p>
+  <h3>For an airport</h3>
+  <p>Its number of routes, through-traffic rank, how many airports depend on it, the damage if it closed alone, and (after a closure) how it is affected now. It also tells you its <b>lifeline</b>, if it has one: <i>“every trip from BET passes through ANC”</i>. Buttons let you close it or show its whole country.</p>
+  <h3>For a country</h3>
+  <p>The country's airports are ringed in blue on the map and its <b>lifelines</b> in black. The table lists each lifeline and how many of the country's airports depend on it. <b>Close these lifelines</b> closes them all at once.</p>
+  <div class="note"><b>What is a lifeline?</b> Airport V is a <b>lifeline</b> for airport U if <i>every</i> way from U to the world's main hubs passes through V. If V closes, U is cut off. It is U's single point of failure. Example: Bogotá is the lifeline for 24 of Colombia's 48 airports.</div>
+  <h3>Trace a trip</h3>
+  <p>With the <b>Explore</b> tool, click one airport and then <b>shift-click</b> another. The shortest trip between them is drawn (gray dashes), and the hint above the map lists the stops. If you then close an airport on that trip, the detour appears in violet and the impact line spells out the new stops. Example: New York (JFK) to Ouagadougou (OUA) goes through Accra; close Accra and it goes through Brussels.</p>
+</section>
+
+<section id="glossary">
+  <h2>Glossary: what the words mean</h2>
+  <dl>
+    <dt>Route</dt><dd>A direct, scheduled flight connection from one airport to another, flown by at least one airline. <span class="eg">If three airlines fly London to Paris, it still counts as one route.</span></dd>
+    <dt>Trip (origin–destination pair)</dt><dd>Getting from one airport to another, using as many flights as needed. Each direction counts separately (A to B and B to A).</dd>
+    <dt>Flights per trip (hops)</dt><dd>The number of flights on the <b>shortest</b> way between two airports. A direct route is 1, one connection is 2. The data has no flight times or distances, so “shortest” means fewest flights.</dd>
+    <dt>Close an airport</dt><dd>Remove the airport and every route to or from it, as if it shut down completely.</dd>
+    <dt>Trips lost</dt><dd>The share of trips (between airports that are still open) that were possible before and are impossible now. Trips to or from the closed airport itself are not counted.</dd>
+    <dt>Extra flights</dt><dd>For one airport: how many more flights, on average, its trips need after the closure, counting only the places it can still reach.</dd>
+    <dt>Stranded</dt><dd>An airport that, after the closure, can no longer reach more than half of the places it could reach before.</dd>
+    <dt>Lifeline</dt><dd>The one airport that every trip from a given airport must pass through to reach the world's 30 main hubs. Its single point of failure.</dd>
+    <dt>Number of routes (degree)</dt><dd>How many different airports an airport flies to directly. The usual measure of an airport's “size”.</dd>
+    <dt>Through-traffic (betweenness)</dt><dd>How many of all the shortest trips in the world pass through an airport. High for connecting hubs like Dubai.</dd>
+    <dt>Hub</dt><dd>A large airport where many trips connect.</dd>
+    <dt>Corridor / bundling</dt><dd>Bundling pulls routes that go in a similar direction together, like strands of a cable, so the map shows the main corridors instead of a tangle. The lines are bent a little to do this; traced trips are drawn along the real path.</dd>
+    <dt>Region</dt><dd>One of 9 world regions (e.g. Europe, Oceania, South Asia), assigned from each airport's time zone and country.</dd>
+    <dt>Scenario</dt><dd>A ready-made set of airports to close together, such as the 2010 ash cloud.</dd>
+    <dt>Detour (reroute)</dt><dd>The new shortest trip between two airports after a closure, drawn in violet.</dd>
+  </dl>
+</section>
+
+<section id="limits">
+  <h2>What it can't tell you</h2>
+  <div class="warn">
+  <ul style="margin:0; padding-left: 18px">
+    <li><b>Routes, not passengers.</b> A route flown once a week counts the same as one flown 50 times a day. The tool measures whether you <i>can</i> get somewhere, not how many people are affected.</li>
+    <li><b>2014 data.</b> The network has changed since then, especially after COVID.</li>
+    <li><b>Fewest flights, not shortest time.</b> A 2-flight trip may take longer than a 3-flight one in real life.</li>
+    <li><b>Closing a region closes its airports</b>, but planes flying <i>over</i> the region are not rerouted.</li>
+  </ul>
+  </div>
+</section>
+
+<section id="keys">
+  <h2>Keyboard shortcuts</h2>
+  <table>
+    <tr><th>Key</th><th>Action</th></tr>
+    <tr><td><kbd>I</kbd></td><td>Explore tool</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Close airport tool</td></tr>
+    <tr><td><kbd>C</kbd></td><td>Close region tool</td></tr>
+    <tr><td><kbd>Z</kbd></td><td>Undo the last closure</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Reset everything</td></tr>
+  </table>
+</section>
+
+<section id="faq">
+  <h2>Common questions</h2>
+  <h3>Why does closing Dubai, one of the world's biggest hubs, lose only 0.2% of trips?</h3>
+  <p>Because almost every trip through Dubai has another way: via Doha, Abu Dhabi, Istanbul or a European hub. Trips get a little longer (225 airports need extra flights) but very few become impossible. Big hubs have backups.</p>
+  <h3>Why is Anchorage the most critical airport?</h3>
+  <p>82 small Alaskan airports reach the rest of the world only through Anchorage. Close it and they are cut off, which removes 5% of all the world's trips. Small “gateway” airports like this are the real weak points.</p>
+  <h3>Why is the number of airports 3,214 and not 7,000?</h3>
+  <p>The OpenFlights file lists about 7,700 airports, but only 3,214 have at least one scheduled route in the route data.</p>
+  <h3>How fast is it?</h3>
+  <p>Every closure recomputes the shortest trip between every pair of airports (over 10 million trips) in about 0.2 seconds, in a background thread of your browser.</p>
+  <p style="margin-top:18px"><a class="back" href="index.html">← Back to the dashboard</a></p>
+</section>
+</main>
+</div>
+</body>
+</html>
