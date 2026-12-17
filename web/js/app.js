@@ -333,7 +333,7 @@
       rows = d3.sort(analysis.criticality, (r) => -r[key]).slice(0, 12).map((r) => ({ i: r.idx, code: r.code, v: r[key] }));
     }
     const caps = {
-      collateral_loss: "% of all trips that become impossible if this one airport closes.",
+      collateral_loss: "% of all trips (airport pairs, not passengers) that become impossible if this one airport closes.",
       avg_hops_increase: "How many more flights the average trip needs if this one airport closes.",
       neighbours: "How many airports it flies to directly. Compare with “Trips lost”: the biggest are not the most critical.",
       betweenness: "Share of all shortest trips that pass through this airport (betweenness).",
@@ -409,7 +409,7 @@
     $("#k-pairs-label").textContent = "Trips lost";
     $("#k-pairs").textContent = pct(loss, loss < 0.01 ? 2 : 1);
     $("#k-pairs").className = "k-val" + (loss > 0.0005 ? " bad" : "");
-    $("#k-pairs-sub").textContent = `${fmt(r.pairsBefore - r.pairsAfter)} trips impossible`;
+    $("#k-pairs-sub").textContent = `${fmt(r.pairsBefore - r.pairsAfter)} airport pairs cut off`;
     $("#k-hops").textContent = `${r.avgBefore.toFixed(2)} → ${r.avgAfter.toFixed(2)}`;
     $("#k-hops").className = "k-val" + (r.avgAfter - r.avgBefore > 0.01 ? " bad" : "");
     $("#k-hops-sub").textContent = "before → after";

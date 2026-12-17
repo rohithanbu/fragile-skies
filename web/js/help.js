@@ -75,7 +75,7 @@
     ranking: `<h3 id="pop-title">Most critical airports</h3>
       <p>The 12 airports that do the most damage when they close. <b>Click a bar to close that airport.</b></p>
       <table>
-        <tr><td><b>Trips lost if closed</b></td><td>% of all trips that become impossible if only this airport closes. The main measure.</td></tr>
+        <tr><td><b>Trips lost if closed</b></td><td>% of all trips that become impossible if only this airport closes. A trip is a pair of airports (A to B), counted once however many people fly it, so this is not a share of passengers. The main measure.</td></tr>
         <tr><td><b>Extra flights if closed</b></td><td>How much longer the average trip gets.</td></tr>
         <tr><td><b>Number of routes</b></td><td>How many airports it flies to: the usual way to rank airports. Compare: the biggest lose 0% when closed.</td></tr>
         <tr><td><b>Through-traffic</b></td><td>How many of the world's shortest trips pass through it (betweenness).</td></tr>

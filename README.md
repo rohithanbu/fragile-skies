@@ -21,7 +21,8 @@ Rohith Anbu · Information Visualisation (Professor Raz Sarem), NYU · Final pro
 ## What it shows
 
 - **Size is not risk.** Closing Amsterdam or Frankfurt, the two biggest airports, makes 0% of trips impossible.
-  Closing Anchorage, only the 284th biggest, strands 82 Alaskan airports and makes 5% of all trips in the world impossible.
+  Closing Anchorage, only the 284th biggest, strands 82 Alaskan airports and makes 5% of all trips (airport pairs) impossible.
+  Weighted by airport size, the loss is 0.8%, still the largest of any airport.
 - **The damage ranking finds the weak points.** Closing its top 30 airports leaves 72% of trips working, against 82%
   for the top 30 by the standard importance score (through-traffic).
 - **Remote regions are twice as fragile.** 47% of Oceania's airports rely on a single airport to reach the world; in Europe it is 19%.
@@ -63,6 +64,7 @@ Then any step can be re-run. Each command is run from the project folder:
 python -m fragile_skies.pipeline   # raw data -> web/data/*.json and data/processed/   (about 5 minutes)
 python run.py --build              # the same, then starts the dashboard
 python analysis/insights.py        # the report's charts (docs/figures/) and every quoted number (docs/insights.json)
+python analysis/weighted_loss.py   # size-weighted check of trips lost, docs/weighted_loss.json (about 3 minutes)
 python -m pytest -q                # 4 tests; the Python-vs-JavaScript check needs Node.js
 node tools/benchmark_worker.js     # what-if timing, docs/benchmark.json (needs Node.js)
 ```
@@ -108,12 +110,15 @@ been run yet.
 **The measures** (the dashboard uses the plain names; the technical names are in brackets). Metrics count flights, unweighted.
 
 - **Trips lost** (collateral loss): the share of origin-to-destination trips between airports that stay open that become impossible.
+  A trip is a pair of airports, counted once however many people fly it, so this is a share of airport pairs, not of passengers.
+  `analysis/weighted_loss.py` repeats it with each pair weighted by the size of its two airports.
 - **Extra flights** (added hops): per airport, the average increase in flights needed to reach the places it can still reach.
 - **Stranded**: an airport that loses more than half of the destinations it could reach before.
 - **Lifeline** (dominator): airport *v* is a lifeline for *u* if every path from *u* to the 30 core hubs passes through *v*.
 - **Number of routes** (degree) and **through-traffic** (betweenness): the usual importance scores, shown for comparison.
 
-**Limits.** It counts routes, not passengers or seats, and the data is from 2014.
+**Limits.** It counts routes, not passengers or seats, and the data is from 2014, so the results describe a model of the
+2014 network rather than today's system.
 
 ## Files
 
@@ -138,12 +143,13 @@ web/                       the dashboard (D3 v7 + Canvas, no build step)
   vendor/                  offline copies of D3, topojson-client and the world map
   img/                     labelled screenshot used by the guide
 analysis/insights.py       report figures and docs/insights.json (every number quoted in the report and slides)
+analysis/weighted_loss.py  size-weighted check of trips lost (docs/weighted_loss.json)
 study/                     PROTOCOL.md (user-study design) and analyze_study.py
 tests/test_resilience.py   unit tests and a Python-vs-JavaScript consistency test
 tools/benchmark_worker.js  times the what-if engine (performance analysis); also used by the tests
 data/raw/                  OpenFlights airports.dat, routes.dat, airlines.dat, countries.dat (ODbL)
-docs/                      final report (PDF), slides (PPTX and PDF), insights.json (every quoted number)
-                           and benchmark.json (what-if timing)
+docs/                      final report (PDF), slides (PPTX and PDF), insights.json (every quoted number),
+                           weighted_loss.json and benchmark.json (what-if timing)
 .github/                   publishes web/ to GitHub Pages on every push
 ```
 

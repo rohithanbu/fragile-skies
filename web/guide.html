@@ -221,7 +221,7 @@
     <dt>Trip (origin–destination pair)</dt><dd>Getting from one airport to another, using as many flights as needed. Each direction counts separately (A to B and B to A).</dd>
     <dt>Flights per trip (hops)</dt><dd>The number of flights on the <b>shortest</b> way between two airports. A direct route is 1, one connection is 2. The data has no flight times or distances, so “shortest” means fewest flights.</dd>
     <dt>Close an airport</dt><dd>Remove the airport and every route to or from it, as if it shut down completely.</dd>
-    <dt>Trips lost</dt><dd>The share of trips (between airports that are still open) that were possible before and are impossible now. Trips to or from the closed airport itself are not counted.</dd>
+    <dt>Trips lost</dt><dd>The share of trips (between airports that are still open) that were possible before and are impossible now. Trips to or from the closed airport itself are not counted. A trip is a pair of airports, counted once however many people fly it, so 5% of trips means 5% of airport pairs, not 5% of passengers. Weighted by airport size, Anchorage's 5.03% becomes 0.84%, though it is still the most damaging closure.</dd>
     <dt>Extra flights</dt><dd>For one airport: how many more flights, on average, its trips need after the closure, counting only the places it can still reach.</dd>
     <dt>Stranded</dt><dd>An airport that, after the closure, can no longer reach more than half of the places it could reach before.</dd>
     <dt>Lifeline</dt><dd>The one airport that every trip from a given airport must pass through to reach the world's 30 main hubs. Its single point of failure.</dd>

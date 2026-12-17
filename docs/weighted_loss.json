@@ -1,0 +1,226 @@
+{
+ "note": "weight of pair (u, v) = s(u) * s(v), s = airline-routes at the airport",
+ "total_airline_routes": 66770,
+ "top10_unweighted": [
+  {
+   "code": "ANC",
+   "trips_lost": 0.05033,
+   "weighted_lost": 0.008361,
+   "airline_routes": 118,
+   "share_of_airline_routes": 0.00177,
+   "weighted_rank": 1
+  },
+  {
+   "code": "PPT",
+   "trips_lost": 0.01635,
+   "weighted_lost": 0.002119,
+   "airline_routes": 75,
+   "share_of_airline_routes": 0.00112,
+   "weighted_rank": 2
+  },
+  {
+   "code": "BOG",
+   "trips_lost": 0.0151,
+   "weighted_lost": 0.001506,
+   "airline_routes": 307,
+   "share_of_airline_routes": 0.0046,
+   "weighted_rank": 4
+  },
+  {
+   "code": "YZF",
+   "trips_lost": 0.01195,
+   "weighted_lost": 0.001607,
+   "airline_routes": 58,
+   "share_of_airline_routes": 0.00087,
+   "weighted_rank": 3
+  },
+  {
+   "code": "DEN",
+   "trips_lost": 0.01134,
+   "weighted_lost": 0.001118,
+   "airline_routes": 733,
+   "share_of_airline_routes": 0.01098,
+   "weighted_rank": 6
+  },
+  {
+   "code": "BET",
+   "trips_lost": 0.01102,
+   "weighted_lost": 0.001074,
+   "airline_routes": 42,
+   "share_of_airline_routes": 0.00063,
+   "weighted_rank": 8
+  },
+  {
+   "code": "AEP",
+   "trips_lost": 0.01008,
+   "weighted_lost": 0.000632,
+   "airline_routes": 128,
+   "share_of_airline_routes": 0.00192,
+   "weighted_rank": 19
+  },
+  {
+   "code": "SJO",
+   "trips_lost": 0.00945,
+   "weighted_lost": 0.001143,
+   "airline_routes": 149,
+   "share_of_airline_routes": 0.00223,
+   "weighted_rank": 5
+  },
+  {
+   "code": "HIR",
+   "trips_lost": 0.00945,
+   "weighted_lost": 0.000962,
+   "airline_routes": 44,
+   "share_of_airline_routes": 0.00066,
+   "weighted_rank": 10
+  },
+  {
+   "code": "FAI",
+   "trips_lost": 0.00913,
+   "weighted_lost": 0.001104,
+   "airline_routes": 42,
+   "share_of_airline_routes": 0.00063,
+   "weighted_rank": 7
+  }
+ ],
+ "top10_weighted": [
+  {
+   "code": "ANC",
+   "trips_lost": 0.05033,
+   "weighted_lost": 0.008361,
+   "airline_routes": 118,
+   "share_of_airline_routes": 0.00177,
+   "weighted_rank": 1
+  },
+  {
+   "code": "PPT",
+   "trips_lost": 0.01635,
+   "weighted_lost": 0.002119,
+   "airline_routes": 75,
+   "share_of_airline_routes": 0.00112,
+   "weighted_rank": 2
+  },
+  {
+   "code": "YZF",
+   "trips_lost": 0.01195,
+   "weighted_lost": 0.001607,
+   "airline_routes": 58,
+   "share_of_airline_routes": 0.00087,
+   "weighted_rank": 3
+  },
+  {
+   "code": "BOG",
+   "trips_lost": 0.0151,
+   "weighted_lost": 0.001506,
+   "airline_routes": 307,
+   "share_of_airline_routes": 0.0046,
+   "weighted_rank": 4
+  },
+  {
+   "code": "SJO",
+   "trips_lost": 0.00945,
+   "weighted_lost": 0.001143,
+   "airline_routes": 149,
+   "share_of_airline_routes": 0.00223,
+   "weighted_rank": 5
+  },
+  {
+   "code": "DEN",
+   "trips_lost": 0.01134,
+   "weighted_lost": 0.001118,
+   "airline_routes": 733,
+   "share_of_airline_routes": 0.01098,
+   "weighted_rank": 6
+  },
+  {
+   "code": "FAI",
+   "trips_lost": 0.00913,
+   "weighted_lost": 0.001104,
+   "airline_routes": 42,
+   "share_of_airline_routes": 0.00063,
+   "weighted_rank": 7
+  },
+  {
+   "code": "BET",
+   "trips_lost": 0.01102,
+   "weighted_lost": 0.001074,
+   "airline_routes": 42,
+   "share_of_airline_routes": 0.00063,
+   "weighted_rank": 8
+  },
+  {
+   "code": "OTZ",
+   "trips_lost": 0.00662,
+   "weighted_lost": 0.000999,
+   "airline_routes": 41,
+   "share_of_airline_routes": 0.00061,
+   "weighted_rank": 9
+  },
+  {
+   "code": "HIR",
+   "trips_lost": 0.00945,
+   "weighted_lost": 0.000962,
+   "airline_routes": 44,
+   "share_of_airline_routes": 0.00066,
+   "weighted_rank": 10
+  }
+ ],
+ "selected": {
+  "ANC": {
+   "code": "ANC",
+   "trips_lost": 0.05033,
+   "weighted_lost": 0.008361,
+   "airline_routes": 118,
+   "share_of_airline_routes": 0.00177,
+   "weighted_rank": 1
+  },
+  "PPT": {
+   "code": "PPT",
+   "trips_lost": 0.01635,
+   "weighted_lost": 0.002119,
+   "airline_routes": 75,
+   "share_of_airline_routes": 0.00112,
+   "weighted_rank": 2
+  },
+  "BOG": {
+   "code": "BOG",
+   "trips_lost": 0.0151,
+   "weighted_lost": 0.001506,
+   "airline_routes": 307,
+   "share_of_airline_routes": 0.0046,
+   "weighted_rank": 4
+  },
+  "ACC": {
+   "code": "ACC",
+   "trips_lost": 0.00253,
+   "weighted_lost": 0.000301,
+   "airline_routes": 107,
+   "share_of_airline_routes": 0.0016,
+   "weighted_rank": 51
+  },
+  "DXB": {
+   "code": "DXB",
+   "trips_lost": 0.00189,
+   "weighted_lost": 0.000181,
+   "airline_routes": 698,
+   "share_of_airline_routes": 0.01045,
+   "weighted_rank": 74
+  },
+  "AMS": {
+   "code": "AMS",
+   "trips_lost": 0.0,
+   "weighted_lost": 0.0,
+   "airline_routes": 903,
+   "share_of_airline_routes": 0.01352,
+   "weighted_rank": 151
+  },
+  "FRA": {
+   "code": "FRA",
+   "trips_lost": 0.0,
+   "weighted_lost": 0.0,
+   "airline_routes": 990,
+   "share_of_airline_routes": 0.01483,
+   "weighted_rank": 152
+  }
+ }
+}
