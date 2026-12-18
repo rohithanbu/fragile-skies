@@ -16,7 +16,7 @@ Runs in any modern desktop browser (Chrome, Firefox, Safari, Edge). Nothing to i
 ![Fragile Skies with Dubai closed](.github/screenshot.png)
 *Dubai closed: cut routes are dashed red, orange airports now need extra flights, and rings mark stranded airports.*
 
-Rohith Anbu · Information Visualisation (Professor Raz Sarem), NYU · Final project, December 2026
+Rohith Anbu · Information Visualisation (Instructor Raz Saremi), NYU · Final project, December 2026
 
 ## What it shows
 
